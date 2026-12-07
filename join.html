@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Polycomm</title><meta name="description" content="Join Polycomm as a member, speaker, partner or sponsor.">
+<meta property="og:title" content="Join Polycomm"><meta property="og:description" content="Join Polycomm as a member, speaker, partner or sponsor."><meta property="og:image" content="assets/nexus-01-cover.webp">
+<link rel="icon" href="assets/logo-dark.png"><link rel="stylesheet" href="assets/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="Polycomm home"><img src="assets/logo-dark.png" alt="PolyComm."></a>
+<button class="mtog" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="nexus.html">Polymer Nexus</a><a href="events.html">Events</a><a class="cta" href="join.html" aria-current="page">Join Polycomm</a></nav></div></header>
+<div class="band"><div class="wrap"><span>Polymers</span><span>Industry</span><span>India</span><span>Opportunities</span></div></div>
+<main id="main">
+<section class="s"><div class="wrap">
+<div class="grid2" style="align-items:start">
+<div><span class="kick k-blue">JOIN POLYCOMM</span>
+<h1 class="hv" style="font-size:clamp(46px,7vw,84px);margin:0 0 16px;color:var(--navy)">There's a place for you.</h1>
+<p class="stand">Students, researchers, professionals, speakers and sponsors all make Polycomm work.</p>
+<div class="card" style="margin-bottom:16px"><div class="n">MEMBERS</div><p>Get Polymer Nexus, event invites and opportunities first.</p></div>
+<div class="card" style="margin-bottom:16px"><div class="n">SPEAKERS</div><p>Share your work or industry experience in a live session.</p></div>
+<div class="card"><div class="n">PARTNERS &amp; SPONSORS</div><p>Reach polymer engineering students and young professionals across India.</p></div>
+</div>
+<div style="background:var(--soft);padding:clamp(24px,4vw,40px);border-top:4px solid var(--deep)">
+<h2 class="hv" style="font-size:32px;margin:0 0 6px;color:var(--navy)">Say hello</h2>
+<p class="note" style="margin:0 0 22px">This opens your email app with your details filled in.</p>
+<form id="jf" novalidate>
+<div class="row"><div class="field"><label for="nm">Name</label><input id="nm" name="nm" required autocomplete="name"></div>
+<div class="field"><label for="em">Email</label><input id="em" name="em" type="email" required autocomplete="email"></div></div>
+<div class="row"><div class="field"><label for="role">I want to join as</label><select id="role" name="role"><option>Member</option><option>Speaker</option><option>Partner / Sponsor</option><option>Something else</option></select></div>
+<div class="field"><label for="org">College or company</label><input id="org" name="org" autocomplete="organization"></div></div>
+<div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" rows="4"></textarea></div>
+<p id="err" class="note" role="alert" style="color:var(--red)"></p>
+<button class="btn b-navy" type="submit">Send</button>
+</form>
+<p class="note" style="margin-top:20px">Or write directly: <a href="mailto:kalpeshkatare010@gmail.com">kalpeshkatare010@gmail.com</a></p>
+</div></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+<div><img src="assets/logo-light.png" alt="PolyComm."><p>A community where polymer engineering students, researchers, professionals and enthusiasts connect on one platform: to learn, share and find opportunities.</p></div>
+<div><h4>EXPLORE</h4><ul><li><a href="index.html#about">About</a></li><li><a href="nexus.html">Polymer Nexus</a></li><li><a href="events.html">Events</a></li><li><a href="join.html">Join</a></li></ul></div>
+<div><h4>CONNECT</h4><ul><li><a href="mailto:kalpeshkatare010@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/kalpesh-katare-253591279/" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/KalpeshKat16670" rel="noopener">X</a></li><li><a href="https://kalpeshkatare.in">kalpeshkatare.in</a></li></ul></div>
+<div class="base"><span>© 2026 Polycomm. Founded by Kalpesh Katare.</span><span>polycomm.kalpeshkatare.in</span></div>
+</div></footer>
+<script>
+var t=document.querySelector('.mtog'),n=document.getElementById('nav');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+</script>
+<script>
+document.getElementById('jf').addEventListener('submit',function(e){e.preventDefault();
+var f=e.target,err=document.getElementById('err');
+if(!f.nm.value.trim()||!/^\S+@\S+\.\S+$/.test(f.em.value)){err.textContent='Please add your name and a valid email.';return}
+err.textContent='';
+var sub='Polycomm: '+f.role.value+' – '+f.nm.value.trim();
+var body='Name: '+f.nm.value+'\nEmail: '+f.em.value+'\nJoining as: '+f.role.value+'\nCollege/company: '+f.org.value+'\n\n'+f.msg.value;
+location.href='mailto:kalpeshkatare010@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);});
+</script>
+</body></html>
