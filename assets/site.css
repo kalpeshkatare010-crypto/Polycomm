@@ -116,3 +116,27 @@ button.btn{border:0;cursor:pointer}
 .ft .base{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:22px;font-family:Inter;font-size:13px;color:var(--mute)}
 .big-foot{font-size:clamp(70px,17vw,250px);font-weight:500;letter-spacing:-.06em;line-height:.8;color:#1c1c1c;margin:40px 0 0;user-select:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- motion (Nothing-style: quiet fades, masked lines, dot-matrix wipe) ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .35s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-12px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(16px)}}
+.pt{position:fixed;inset:0;z-index:999;pointer-events:none;background:#0c0c0c radial-gradient(circle,rgba(255,255,255,.14) 1.2px,transparent 1.4px) 0 0/14px 14px;opacity:0;transition:opacity .32s ease}
+.pt.on{opacity:1}
+.pt i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--red);animation:blink .9s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+html.js .rv{opacity:0;transform:translateY(22px);filter:blur(4px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none;filter:none}
+html.js .ln{display:block;overflow:hidden;padding-bottom:.06em}
+html.js .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:var(--d,0s)}
+html.js .in .ln>span,html.js .ln.in>span{transform:none}
+html.js .card .ph,html.js .rvimg{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,.75,.15,1) var(--d,0s),transform .6s}
+html.js .in .ph,html.js .rvimg.in{clip-path:inset(0)}
+a.card:hover .ph{transform:scale(1.04)}
+.lbl::before{animation:blink 1.6s steps(2) infinite}
+.big-foot{transition:letter-spacing 1.4s cubic-bezier(.2,.7,.2,1)}
+html.js .big-foot:not(.in){letter-spacing:.2em;opacity:.2}
+.hd{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.hd.hide{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .ln>span,html.js .card .ph,html.js .rvimg{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}.lbl::before,.pt i{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
